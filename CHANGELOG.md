@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+### Added
+- `contrib/omarchy-dictation-grackle`: Omarchy dictation backend adapter, so
+  Omarchy's push-to-talk (F9 / Right Alt) and toggle keys drive grackle.
+
 ### Changed
 - **Project rebranded from `waystt` to `grackle`.** This is a fork of
   [waystt](https://github.com/sevos/waystt) by Artur Roszczyk (see

@@ -161,6 +161,22 @@ bind = SUPER, R, exec, grackctl transcribe --output type
 bind = SUPER SHIFT, R, exec, grackctl transcribe --output clipboard
 ```
 
+### Omarchy
+
+Omarchy 4 routes its dictation keys (hold **F9** or **Right Alt** for
+push-to-talk, **Super+Ctrl+X** to toggle) through a pluggable backend.
+`contrib/omarchy-dictation-grackle` makes grackle that backend:
+
+```bash
+install -m 755 contrib/omarchy-dictation-grackle ~/.local/bin/
+omarchy-dictation-use grackle   # writes ~/.config/omarchy/defaults/dictation
+hyprctl reload
+```
+
+The grackle daemon must be running (e.g. `o.exec_on_start("grackle")` in
+`~/.config/hypr/autostart.lua`). The adapter drives single recordings and types
+the result with `wtype`; it does nothing while continuous mode is running.
+
 ### Niri
 
 Add to your `~/.config/niri/config.kdl`:

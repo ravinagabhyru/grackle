@@ -1,0 +1,34 @@
+#!/bin/bash
+
+# omarchy:summary=Record dictation using grackle
+# omarchy:args=<start|stop|toggle>
+#
+# Omarchy dictation backend adapter for grackle (~/projects/grackle).
+# Selected via ~/.config/omarchy/defaults/dictation containing "grackle".
+# Requires the grackle daemon to be running (started from hypr/autostart.lua).
+
+state() {
+  grackctl status 2>/dev/null | sed -n 's/^state: //p'
+}
+
+start() {
+  [[ $(state) == "Idle" ]] && grackctl start >/dev/null
+}
+
+stop() {
+  [[ $(state) == "Recording" ]] && grackctl stop --output wtype
+}
+
+case "${1:-}" in
+  start) start ;;
+  stop) stop ;;
+  toggle)
+    case "$(state)" in
+      Recording) stop ;;
+      Idle) start ;;
+    esac
+    ;;
+  *) echo "Usage: omarchy-dictation-grackle <start|stop|toggle>" >&2; exit 1 ;;
+esac
+
+exit 0
